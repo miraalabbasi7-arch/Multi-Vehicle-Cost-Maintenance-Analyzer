@@ -53,3 +53,90 @@ void displayExpenseSummary()
 }
 
 
+
+
+void displayVehicleExpenses()
+{
+    if (vehicleCount == 0)
+    {
+        cout << "\nNo registered vehicles available!\n";
+        return;
+    }
+
+    cout << "\n--- REGISTERED VEHICLES ---\n";
+
+    for (int i = 0; i < vehicleCount; i++)
+    {
+        cout << i + 1 << ". "
+            << vehicles[i].brand << " "
+            << vehicles[i].model
+            << " (ID: " << vehicles[i].vehicleID << ")\n";
+    }
+
+    int choice;
+
+    cout << "\nSelect vehicle: ";
+    cin >> choice;
+
+    if (choice < 1 || choice > vehicleCount)
+    {
+        cout << "Invalid selection!\n";
+        return;
+    }
+
+    int index = choice - 1;
+    int id = vehicles[index].vehicleID;
+
+    double fuelExpense = 0;
+    double maintenanceExpense = 0;
+
+    // Calculate fuel expense for selected vehicle
+    for (int i = 0; i < fuelRecordCount; i++)
+    {
+        if (fuelRecords[i].vehicleID == id)
+        {
+            fuelExpense +=
+                fuelRecords[i].litres *
+                fuelRecords[i].pricePerLitre;
+        }
+    }
+
+    // Calculate maintenance expense for selected vehicle
+    for (int i = 0; i < maintenanceRecordCount; i++)
+    {
+        if (maintenanceRecords[i].vehicleID == id)
+        {
+            maintenanceExpense +=
+                maintenanceRecords[i].cost;
+        }
+    }
+
+    double totalExpense = fuelExpense + maintenanceExpense;
+
+    cout << "\n";
+    cout << "============================================\n";
+    cout << "          VEHICLE EXPENSE REPORT\n";
+    cout << "============================================\n";
+
+    cout << "Vehicle: "
+        << vehicles[index].brand << " "
+        << vehicles[index].model << "\n";
+
+    cout << "Vehicle ID: " << id << "\n";
+
+    cout << "--------------------------------------------\n";
+
+    cout << "Fuel Expense: Rs. "
+        << fuelExpense << "\n";
+
+    cout << "Maintenance Expense: Rs. "
+        << maintenanceExpense << "\n";
+
+    cout << "--------------------------------------------\n";
+
+    cout << "Total Expense: Rs. "
+        << totalExpense << "\n";
+
+    cout << "============================================\n";
+}
+
