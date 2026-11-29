@@ -208,3 +208,73 @@ void compareVehicleExpenses()
     cout << "====================================================\n";
 }
 
+
+
+
+void displayHighestExpenseVehicle()
+{
+    if (vehicleCount == 0)
+    {
+        cout << "\nNo registered vehicles available!\n";
+        return;
+    }
+
+    double highestExpense = -1;
+    int highestIndex = 0;
+
+    for (int i = 0; i < vehicleCount; i++)
+    {
+        double fuelExpense = 0;
+        double maintenanceExpense = 0;
+
+        int id = vehicles[i].vehicleID;
+
+        // Calculate fuel expenses
+        for (int j = 0; j < fuelRecordCount; j++)
+        {
+            if (fuelRecords[j].vehicleID == id)
+            {
+                fuelExpense +=
+                    fuelRecords[j].litres *
+                    fuelRecords[j].pricePerLitre;
+            }
+        }
+
+        // Calculate maintenance expenses
+        for (int j = 0; j < maintenanceRecordCount; j++)
+        {
+            if (maintenanceRecords[j].vehicleID == id)
+            {
+                maintenanceExpense +=
+                    maintenanceRecords[j].cost;
+            }
+        }
+
+        double totalExpense =
+            fuelExpense + maintenanceExpense;
+
+        if (totalExpense > highestExpense)
+        {
+            highestExpense = totalExpense;
+            highestIndex = i;
+        }
+    }
+
+    cout << "\n";
+    cout << "============================================\n";
+    cout << "          HIGHEST EXPENSE VEHICLE\n";
+    cout << "============================================\n";
+
+    cout << "Vehicle: "
+        << vehicles[highestIndex].brand << " "
+        << vehicles[highestIndex].model << "\n";
+
+    cout << "Vehicle ID: "
+        << vehicles[highestIndex].vehicleID << "\n";
+
+    cout << "Total Expenses: Rs. "
+        << highestExpense << "\n";
+
+    cout << "============================================\n";
+}
+
