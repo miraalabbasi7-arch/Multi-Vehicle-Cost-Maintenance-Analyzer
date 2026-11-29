@@ -180,6 +180,7 @@ void compareVehicleExpenses()
     {
         double fuelExpense = 0;
         double maintenanceExpense = 0;
+        int unknownMaintenanceCount = 0;
 
         int id = vehicles[i].vehicleID;
 
@@ -199,8 +200,15 @@ void compareVehicleExpenses()
         {
             if (maintenanceRecords[j].vehicleID == id)
             {
-                maintenanceExpense +=
-                    maintenanceRecords[j].cost;
+                if (maintenanceRecords[j].cost == 0)
+                {
+                    unknownMaintenanceCount++;
+                }
+                else
+                {
+                    maintenanceExpense +=
+                        maintenanceRecords[j].cost;
+                }
             }
         }
 
@@ -218,6 +226,8 @@ void compareVehicleExpenses()
 
         cout << "Maintenance Expense: Rs. "
             << maintenanceExpense << "\n";
+        cout << "Unknown Maintenance Costs: "
+            << unknownMaintenanceCount << "\n";
 
         cout << "Total Expense: Rs. "
             << totalExpense << "\n";
