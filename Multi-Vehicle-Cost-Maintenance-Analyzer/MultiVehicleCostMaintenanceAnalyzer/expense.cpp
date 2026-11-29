@@ -140,3 +140,71 @@ void displayVehicleExpenses()
     cout << "============================================\n";
 }
 
+
+
+
+void compareVehicleExpenses()
+{
+    if (vehicleCount == 0)
+    {
+        cout << "\nNo registered vehicles available!\n";
+        return;
+    }
+
+    cout << "\n";
+    cout << "====================================================\n";
+    cout << "              VEHICLE EXPENSE COMPARISON\n";
+    cout << "====================================================\n";
+
+    for (int i = 0; i < vehicleCount; i++)
+    {
+        double fuelExpense = 0;
+        double maintenanceExpense = 0;
+
+        int id = vehicles[i].vehicleID;
+
+        // Calculate fuel expenses
+        for (int j = 0; j < fuelRecordCount; j++)
+        {
+            if (fuelRecords[j].vehicleID == id)
+            {
+                fuelExpense +=
+                    fuelRecords[j].litres *
+                    fuelRecords[j].pricePerLitre;
+            }
+        }
+
+        // Calculate maintenance expenses
+        for (int j = 0; j < maintenanceRecordCount; j++)
+        {
+            if (maintenanceRecords[j].vehicleID == id)
+            {
+                maintenanceExpense +=
+                    maintenanceRecords[j].cost;
+            }
+        }
+
+        double totalExpense =
+            fuelExpense + maintenanceExpense;
+
+        cout << "\nVehicle: "
+            << vehicles[i].brand << " "
+            << vehicles[i].model << "\n";
+
+        cout << "Vehicle ID: " << id << "\n";
+
+        cout << "Fuel Expense: Rs. "
+            << fuelExpense << "\n";
+
+        cout << "Maintenance Expense: Rs. "
+            << maintenanceExpense << "\n";
+
+        cout << "Total Expense: Rs. "
+            << totalExpense << "\n";
+
+        cout << "----------------------------------------------------\n";
+    }
+
+    cout << "====================================================\n";
+}
+
