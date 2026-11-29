@@ -99,6 +99,7 @@ void displayVehicleExpenses()
 
     double fuelExpense = 0;
     double maintenanceExpense = 0;
+    int unknownMaintenanceCount = 0;
 
     // Calculate fuel expense for selected vehicle
     for (int i = 0; i < fuelRecordCount; i++)
@@ -116,8 +117,15 @@ void displayVehicleExpenses()
     {
         if (maintenanceRecords[i].vehicleID == id)
         {
-            maintenanceExpense +=
-                maintenanceRecords[i].cost;
+            if (maintenanceRecords[i].cost == 0)
+            {
+                unknownMaintenanceCount++;
+            }
+            else
+            {
+                maintenanceExpense +=
+                    maintenanceRecords[i].cost;
+            }
         }
     }
 
@@ -141,6 +149,8 @@ void displayVehicleExpenses()
 
     cout << "Maintenance Expense: Rs. "
         << maintenanceExpense << "\n";
+    cout << "Unknown Maintenance Costs: "
+        << unknownMaintenanceCount << "\n";
 
     cout << "--------------------------------------------\n";
 
