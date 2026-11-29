@@ -241,6 +241,7 @@ void compareVehicleExpenses()
 
 
 
+
 void displayHighestExpenseVehicle()
 {
     if (vehicleCount == 0)
@@ -251,11 +252,13 @@ void displayHighestExpenseVehicle()
 
     double highestExpense = -1;
     int highestIndex = 0;
+    int highestUnknownCount = 0;
 
     for (int i = 0; i < vehicleCount; i++)
     {
         double fuelExpense = 0;
         double maintenanceExpense = 0;
+        int unknownMaintenanceCount = 0;
 
         int id = vehicles[i].vehicleID;
 
@@ -275,8 +278,15 @@ void displayHighestExpenseVehicle()
         {
             if (maintenanceRecords[j].vehicleID == id)
             {
-                maintenanceExpense +=
-                    maintenanceRecords[j].cost;
+                if (maintenanceRecords[j].cost == 0)
+                {
+                    unknownMaintenanceCount++;
+                }
+                else
+                {
+                    maintenanceExpense +=
+                        maintenanceRecords[j].cost;
+                }
             }
         }
 
@@ -287,6 +297,7 @@ void displayHighestExpenseVehicle()
         {
             highestExpense = totalExpense;
             highestIndex = i;
+            highestUnknownCount = unknownMaintenanceCount;
         }
     }
 
@@ -302,8 +313,13 @@ void displayHighestExpenseVehicle()
     cout << "Vehicle ID: "
         << vehicles[highestIndex].vehicleID << "\n";
 
-    cout << "Total Expenses: Rs. "
+    cout << "Recorded Expenses: Rs. "
         << highestExpense << "\n";
+
+    cout << "Unknown Maintenance Costs: "
+        << highestUnknownCount << "\n";
+
+    cout << "\nNote: Comparison is based on recorded costs.\n";
 
     cout << "============================================\n";
 }
@@ -320,7 +336,7 @@ void displayExpenseGraph()
 
     double highestExpense = 0;
 
-    // Find the highest total expense
+    // Find the highest recorded expense
     for (int i = 0; i < vehicleCount; i++)
     {
         double fuelExpense = 0;
@@ -340,14 +356,16 @@ void displayExpenseGraph()
 
         for (int j = 0; j < maintenanceRecordCount; j++)
         {
-            if (maintenanceRecords[j].vehicleID == id)
+            if (maintenanceRecords[j].vehicleID == id &&
+                maintenanceRecords[j].cost > 0)
             {
                 maintenanceExpense +=
                     maintenanceRecords[j].cost;
             }
         }
 
-        double totalExpense = fuelExpense + maintenanceExpense;
+        double totalExpense =
+            fuelExpense + maintenanceExpense;
 
         if (totalExpense > highestExpense)
         {
@@ -357,7 +375,7 @@ void displayExpenseGraph()
 
     cout << "\n";
     cout << "============================================\n";
-    cout << "           VEHICLE EXPENSE GRAPH\n";
+    cout << "       RECORDED VEHICLE EXPENSE GRAPH\n";
     cout << "============================================\n";
 
     // Display expense bars
@@ -365,6 +383,7 @@ void displayExpenseGraph()
     {
         double fuelExpense = 0;
         double maintenanceExpense = 0;
+        int unknownMaintenanceCount = 0;
 
         int id = vehicles[i].vehicleID;
 
@@ -382,12 +401,20 @@ void displayExpenseGraph()
         {
             if (maintenanceRecords[j].vehicleID == id)
             {
-                maintenanceExpense +=
-                    maintenanceRecords[j].cost;
+                if (maintenanceRecords[j].cost == 0)
+                {
+                    unknownMaintenanceCount++;
+                }
+                else
+                {
+                    maintenanceExpense +=
+                        maintenanceRecords[j].cost;
+                }
             }
         }
 
-        double totalExpense = fuelExpense + maintenanceExpense;
+        double totalExpense =
+            fuelExpense + maintenanceExpense;
 
         int barLength = 0;
 
@@ -404,9 +431,13 @@ void displayExpenseGraph()
             cout << "#";
         }
 
-        cout << " Rs. " << totalExpense << "\n";
+        cout << " Rs. " << totalExpense
+            << " (Unknown costs: "
+            << unknownMaintenanceCount << ")\n";
     }
 
-    cout << "\n============================================\n";
+    cout << "\n--------------------------------------------\n";
+    cout << "Note: Graph shows recorded expenses only.\n";
+    cout << "Unknown maintenance costs are not included.\n";
+    cout << "============================================\n";
 }
-
