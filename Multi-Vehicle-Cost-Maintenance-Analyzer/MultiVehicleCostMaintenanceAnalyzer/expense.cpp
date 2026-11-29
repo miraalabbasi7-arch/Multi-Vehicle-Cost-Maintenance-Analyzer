@@ -278,3 +278,105 @@ void displayHighestExpenseVehicle()
     cout << "============================================\n";
 }
 
+
+
+void displayExpenseGraph()
+{
+    if (vehicleCount == 0)
+    {
+        cout << "\nNo registered vehicles available!\n";
+        return;
+    }
+
+    double highestExpense = 0;
+
+    // Find the highest total expense
+    for (int i = 0; i < vehicleCount; i++)
+    {
+        double fuelExpense = 0;
+        double maintenanceExpense = 0;
+
+        int id = vehicles[i].vehicleID;
+
+        for (int j = 0; j < fuelRecordCount; j++)
+        {
+            if (fuelRecords[j].vehicleID == id)
+            {
+                fuelExpense +=
+                    fuelRecords[j].litres *
+                    fuelRecords[j].pricePerLitre;
+            }
+        }
+
+        for (int j = 0; j < maintenanceRecordCount; j++)
+        {
+            if (maintenanceRecords[j].vehicleID == id)
+            {
+                maintenanceExpense +=
+                    maintenanceRecords[j].cost;
+            }
+        }
+
+        double totalExpense = fuelExpense + maintenanceExpense;
+
+        if (totalExpense > highestExpense)
+        {
+            highestExpense = totalExpense;
+        }
+    }
+
+    cout << "\n";
+    cout << "============================================\n";
+    cout << "           VEHICLE EXPENSE GRAPH\n";
+    cout << "============================================\n";
+
+    // Display expense bars
+    for (int i = 0; i < vehicleCount; i++)
+    {
+        double fuelExpense = 0;
+        double maintenanceExpense = 0;
+
+        int id = vehicles[i].vehicleID;
+
+        for (int j = 0; j < fuelRecordCount; j++)
+        {
+            if (fuelRecords[j].vehicleID == id)
+            {
+                fuelExpense +=
+                    fuelRecords[j].litres *
+                    fuelRecords[j].pricePerLitre;
+            }
+        }
+
+        for (int j = 0; j < maintenanceRecordCount; j++)
+        {
+            if (maintenanceRecords[j].vehicleID == id)
+            {
+                maintenanceExpense +=
+                    maintenanceRecords[j].cost;
+            }
+        }
+
+        double totalExpense = fuelExpense + maintenanceExpense;
+
+        int barLength = 0;
+
+        if (highestExpense > 0)
+        {
+            barLength = (totalExpense / highestExpense) * 40;
+        }
+
+        cout << "\n" << vehicles[i].brand << " "
+            << vehicles[i].model << " | ";
+
+        for (int j = 0; j < barLength; j++)
+        {
+            cout << "#";
+        }
+
+        cout << " Rs. " << totalExpense << "\n";
+    }
+
+    cout << "\n============================================\n";
+}
+
