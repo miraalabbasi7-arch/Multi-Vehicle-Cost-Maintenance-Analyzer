@@ -14,6 +14,7 @@ void displayExpenseSummary()
 
     double totalFuelExpense = 0;
     double totalMaintenanceExpense = 0;
+    int unknownMaintenanceCount = 0;
 
     // Calculate total fuel expenses
     for (int i = 0; i < fuelRecordCount; i++)
@@ -26,8 +27,15 @@ void displayExpenseSummary()
     // Calculate total maintenance expenses
     for (int i = 0; i < maintenanceRecordCount; i++)
     {
-        totalMaintenanceExpense +=
-            maintenanceRecords[i].cost;
+        if (maintenanceRecords[i].cost == 0)
+        {
+            unknownMaintenanceCount++;
+        }
+        else
+        {
+            totalMaintenanceExpense +=
+                maintenanceRecords[i].cost;
+        }
     }
 
     double totalExpense =
@@ -43,6 +51,8 @@ void displayExpenseSummary()
 
     cout << "TOTAL MAINTENANCE EXPENSE: Rs. "
         << totalMaintenanceExpense << "\n";
+    cout << "Unknown Maintenance Costs: "
+        << unknownMaintenanceCount << "\n";
 
     cout << "--------------------------------------------\n";
 
