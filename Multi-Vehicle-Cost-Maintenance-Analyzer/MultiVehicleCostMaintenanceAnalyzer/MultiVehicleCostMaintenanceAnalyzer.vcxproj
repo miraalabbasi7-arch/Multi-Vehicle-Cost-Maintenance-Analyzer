@@ -19,8 +19,10 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="expense.cpp" />
     <ClCompile Include="fuel.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="maintenance.cpp" />
     <ClCompile Include="menu.cpp" />
     <ClCompile Include="vehicle.cpp" />
   </ItemGroup>
