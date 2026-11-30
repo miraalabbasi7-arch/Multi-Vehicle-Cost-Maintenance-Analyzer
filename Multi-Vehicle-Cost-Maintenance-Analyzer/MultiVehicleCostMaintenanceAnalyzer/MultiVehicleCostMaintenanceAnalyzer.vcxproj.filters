@@ -7,6 +7,14 @@
     <ClCompile Include="menu.cpp">
       <Filter>Source files</Filter>
     </ClCompile>
+    <ClCompile Include="fuel.cpp" />
+    <ClCompile Include="vehicle.cpp" />
+    <ClCompile Include="expense.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="maintenance.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source files">
@@ -27,5 +35,7 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="structures.h" />
+    <ClInclude Include="fuel.h" />
+    <ClInclude Include="vehicle.h" />
   </ItemGroup>
 </Project>
