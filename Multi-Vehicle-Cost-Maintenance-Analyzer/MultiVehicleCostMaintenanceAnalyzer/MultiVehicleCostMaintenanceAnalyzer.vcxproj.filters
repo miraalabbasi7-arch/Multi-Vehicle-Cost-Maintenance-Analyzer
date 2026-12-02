@@ -15,6 +15,9 @@
     <ClCompile Include="maintenance.cpp">
       <Filter>Source files</Filter>
     </ClCompile>
+    <ClCompile Include="SFML-test.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source files">
@@ -37,5 +40,8 @@
     <ClInclude Include="structures.h" />
     <ClInclude Include="fuel.h" />
     <ClInclude Include="vehicle.h" />
+    <ClInclude Include="sfml_test.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
