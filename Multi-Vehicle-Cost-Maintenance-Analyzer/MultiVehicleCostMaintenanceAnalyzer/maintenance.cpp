@@ -1,6 +1,4 @@
 #include <iostream>
-#include <ctime>
-#include <cstdio>
 #include "maintenance.h"
 
 using namespace std;
@@ -46,12 +44,7 @@ void addMaintenanceRecord()
         maintenanceRecords[maintenanceRecordCount];
 
     record.vehicleID = vehicles[index].vehicleID;
-    record.odometer = vehicles[index].currentOdometer;
-    if (record.odometer < 0)
-    {
-        cout << "Invalid odometer reading!\n";
-        return;
-    }
+
     int typeChoice;
 
     cout << "\n--- MAINTENANCE TYPE ---\n";
@@ -90,6 +83,115 @@ void addMaintenanceRecord()
         cout << "Invalid maintenance type!\n";
         return;
     }
+
+    // Enter actual maintenance date
+
+    bool validDate = false;
+
+    do
+    {
+        cout << "\nEnter actual service date (DD/MM/YYYY): ";
+        cin >> record.date;
+
+        validDate = true;
+
+        // Check date length
+        if (record.date.length() != 10)
+        {
+            validDate = false;
+        }
+
+        // Check slashes and numeric characters
+        if (validDate)
+        {
+            if (record.date[2] != '/' || record.date[5] != '/')
+            {
+                validDate = false;
+            }
+
+            for (int i = 0; i < 10; i++)
+            {
+                if (i != 2 && i != 5)
+                {
+                    if (record.date[i] < '0' ||
+                        record.date[i] > '9')
+                    {
+                        validDate = false;
+                    }
+                }
+            }
+        }
+
+        if (validDate)
+        {
+            int day =
+                (record.date[0] - '0') * 10 +
+                (record.date[1] - '0');
+
+            int month =
+                (record.date[3] - '0') * 10 +
+                (record.date[4] - '0');
+
+            int year =
+                (record.date[6] - '0') * 1000 +
+                (record.date[7] - '0') * 100 +
+                (record.date[8] - '0') * 10 +
+                (record.date[9] - '0');
+
+            int daysInMonth = 31;
+
+            if (month == 4 || month == 6 ||
+                month == 9 || month == 11)
+            {
+                daysInMonth = 30;
+            }
+            else if (month == 2)
+            {
+                daysInMonth = 28;
+
+                // Check leap year
+                if (year % 400 == 0 ||
+                    (year % 4 == 0 && year % 100 != 0))
+                {
+                    daysInMonth = 29;
+                }
+            }
+
+            if (year < 1 || month < 1 || month > 12 ||
+                day < 1 || day > daysInMonth)
+            {
+                validDate = false;
+            }
+        }
+
+        if (!validDate)
+        {
+            cout << "Invalid date! Please use DD/MM/YYYY format.\n";
+        }
+
+    } while (!validDate);
+
+
+    // Enter odometer reading at the time of service
+    cout << "\nEnter odometer reading at service (km): ";
+    cin >> record.odometer;
+
+    if (record.odometer < 0)
+    {
+        cout << "Invalid odometer reading!\n";
+        return;
+    }
+
+    // Check against current vehicle odometer
+    if (record.odometer > vehicles[index].currentOdometer)
+    {
+        cout << "\nInvalid reading!\n";
+        cout << "Service odometer cannot be greater than "
+            << "current vehicle odometer ("
+            << vehicles[index].currentOdometer << " km).\n";
+        return;
+    }
+
     cout << "\nEnter recommended service interval (in km): ";
     cin >> record.interval;
 
@@ -107,20 +209,6 @@ void addMaintenanceRecord()
         cout << "Invalid cost!\n";
         return;
     }
-
-    // Automatically get current date
-    time_t now = time(0);
-    tm localTime;
-    localtime_s(&localTime, &now);
-
-    char date[11];
-
-    sprintf_s(date, "%02d/%02d/%04d",
-        localTime.tm_mday,
-        localTime.tm_mon + 1,
-        localTime.tm_year + 1900);
-
-    record.date = date;
 
     maintenanceRecordCount++;
 
