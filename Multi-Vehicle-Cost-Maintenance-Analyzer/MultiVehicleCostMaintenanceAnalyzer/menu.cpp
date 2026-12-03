@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <iomanip>
 #include <fstream>
@@ -18,11 +19,17 @@ extern int vehicleCount;
 extern int fuelRecordCount;
 extern int maintenanceRecordCount;
 
-void saveMaintenanceRecords() {
+
+void saveMaintenanceRecords()
+{
     ofstream maintFile("maintenance.txt");
-    if (maintFile) {
+
+    if (maintFile)
+    {
         maintFile << maintenanceRecordCount << "\n";
-        for (int i = 0; i < maintenanceRecordCount; i++) {
+
+        for (int i = 0; i < maintenanceRecordCount; i++)
+        {
             maintFile << maintenanceRecords[i].vehicleID << "\n"
                 << maintenanceRecords[i].date << "\n"
                 << maintenanceRecords[i].maintenanceType << "\n"
@@ -30,53 +37,83 @@ void saveMaintenanceRecords() {
                 << maintenanceRecords[i].odometer << "\n"
                 << maintenanceRecords[i].interval << "\n";
         }
+
         maintFile.close();
     }
 }
 
-void loadMaintenanceRecords() {
+
+void loadMaintenanceRecords()
+{
     ifstream maintFile("maintenance.txt");
-    if (maintFile) {
+
+    if (maintFile)
+    {
         maintFile >> maintenanceRecordCount;
         maintFile.ignore(1000, '\n');
-        for (int i = 0; i < maintenanceRecordCount && i < MAX_RECORDS; i++) {
+
+        for (int i = 0; i < maintenanceRecordCount && i < MAX_RECORDS; i++)
+        {
             maintFile >> maintenanceRecords[i].vehicleID;
             maintFile.ignore(1000, '\n');
+
             getline(maintFile, maintenanceRecords[i].date);
             getline(maintFile, maintenanceRecords[i].maintenanceType);
+
             maintFile >> maintenanceRecords[i].cost
                 >> maintenanceRecords[i].odometer
                 >> maintenanceRecords[i].interval;
+
             maintFile.ignore(1000, '\n');
         }
+
         maintFile.close();
     }
 }
 
-int menu() {
+
+int menu()
+{
     double totalExpenses = 0.0;
     int choice = 0;
     int skippedFuelRecords = 0;
 
     loadVehiclesFromFile(vehicles, vehicleCount);
-    fuelRecordCount = loadFuelRecords(fuelRecords, MAX_RECORDS, vehicles, vehicleCount, skippedFuelRecords);
+
+    fuelRecordCount = loadFuelRecords(
+        fuelRecords,
+        MAX_RECORDS,
+        vehicles,
+        vehicleCount,
+        skippedFuelRecords
+    );
+
     loadMaintenanceRecords();
 
-    while (choice != 8) {
+
+    while (choice != 8)
+    {
         totalExpenses = 0.0;
-        for (int i = 0; i < fuelRecordCount; i++) {
-            totalExpenses += (fuelRecords[i].litres * fuelRecords[i].pricePerLitre);
+
+        for (int i = 0; i < fuelRecordCount; i++)
+        {
+            totalExpenses +=
+                fuelRecords[i].litres * fuelRecords[i].pricePerLitre;
         }
-        for (int i = 0; i < maintenanceRecordCount; i++) {
+
+        for (int i = 0; i < maintenanceRecordCount; i++)
+        {
             totalExpenses += maintenanceRecords[i].cost;
         }
+
 
         cout << "\n+==========================================================+\n"
             << "|                     VEHICLE ANALYZER                     |\n"
             << "|                COST * FUEL * MAINTENANCE                 |\n"
             << "+==========================================================+\n"
             << "| REGISTERED VEHICLES: " << left << setw(12) << vehicleCount
-            << "TOTAL EXPENSES: " << setw(12) << fixed << setprecision(2) << totalExpenses << "|\n"
+            << "TOTAL EXPENSES: " << setw(12) << fixed
+            << setprecision(2) << totalExpenses << "|\n"
             << "+==========================================================+\n"
             << "|                        MAIN MENU                         |\n"
             << "+----------------------------------------------------------+\n"
@@ -90,65 +127,166 @@ int menu() {
             << "|  08  Exit                                                |\n"
             << "+==========================================================+\n"
             << "Select an option (1-8): ";
+
         cin >> choice;
 
-        if (cin.fail()) {
+
+        if (cin.fail())
+        {
             cin.clear();
             cin.ignore(1000, '\n');
+
             cout << "-> Invalid input! Please enter a number (1-8).\n";
             continue;
         }
 
-        if (choice == 1) {
+
+        if (choice == 1)
+        {
             vehicleMenu(vehicles, vehicleCount);
         }
-        else if (choice == 2) {
-            fuelTrackingMenu(vehicles, vehicleCount, fuelRecords, fuelRecordCount, MAX_RECORDS);
+
+        else if (choice == 2)
+        {
+            fuelTrackingMenu(
+                vehicles,
+                vehicleCount,
+                fuelRecords,
+                fuelRecordCount,
+                MAX_RECORDS
+            );
         }
-        else if (choice == 3) {
-            fuelEfficiencyMenu(vehicles, vehicleCount, fuelRecords, fuelRecordCount);
+
+        else if (choice == 3)
+        {
+            fuelEfficiencyMenu(
+                vehicles,
+                vehicleCount,
+                fuelRecords,
+                fuelRecordCount
+            );
         }
-        else if (choice == 4) {
+
+        else if (choice == 4)
+        {
             int sub = 0;
-            while (sub != 6) {
-                cout << "\n--- MAINTENANCE ANALYZER ---\n1. Add Record\n2. Display Records\n3. Next Maintenance\n4. Check Status\n5. Summary\n6. Back\nSelect (1-6): ";
+
+            while (sub != 5)
+            {
+                cout << "\n--- MAINTENANCE ANALYZER ---\n"
+                    << "1. Add Record\n"
+                    << "2. Display Records\n"
+                    << "3. Next Maintenance & Service Status\n"
+                    << "4. Summary\n"
+                    << "5. Back\n"
+                    << "Select (1-5): ";
+
                 cin >> sub;
-                if (cin.fail()) { cin.clear(); cin.ignore(1000, '\n'); continue; }
-                if (sub == 1) addMaintenanceRecord();
-                else if (sub == 2) displayMaintenanceRecords();
-                else if (sub == 3) calculateNextMaintenance();
-                else if (sub == 4) checkMaintenanceStatus();
-                else if (sub == 5) displayMaintenanceSummary();
+
+                if (cin.fail())
+                {
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                    continue;
+                }
+
+                if (sub == 1)
+                {
+                    addMaintenanceRecord();
+                }
+
+                else if (sub == 2)
+                {
+                    displayMaintenanceRecords();
+                }
+
+                else if (sub == 3)
+                {
+                    viewNextMaintenanceAndStatus();
+                }
+
+                else if (sub == 4)
+                {
+                    displayMaintenanceSummary();
+                }
+
+                else if (sub != 5)
+                {
+                    cout << "Invalid option! Choose 1 to 5.\n";
+                }
             }
         }
-        else if (choice == 5) {
+
+        else if (choice == 5)
+        {
             int sub = 0;
-            while (sub != 5) {
-                cout << "\n--- EXPENSE ANALYSIS ---\n1. Expense Summary\n2. Vehicle Expenses\n3. Compare Vehicles\n4. Highest Expense Vehicle\n5. Back\nSelect (1-5): ";
+
+            while (sub != 5)
+            {
+                cout << "\n--- EXPENSE ANALYSIS ---\n"
+                    << "1. Expense Summary\n"
+                    << "2. Vehicle Expenses\n"
+                    << "3. Compare Vehicles\n"
+                    << "4. Highest Expense Vehicle\n"
+                    << "5. Back\n"
+                    << "Select (1-5): ";
+
                 cin >> sub;
-                if (cin.fail()) { cin.clear(); cin.ignore(1000, '\n'); continue; }
-                if (sub == 1) displayExpenseSummary();
-                else if (sub == 2) displayVehicleExpenses();
-                else if (sub == 3) compareVehicleExpenses();
-                else if (sub == 4) displayHighestExpenseVehicle();
+
+                if (cin.fail())
+                {
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                    continue;
+                }
+
+                if (sub == 1)
+                {
+                    displayExpenseSummary();
+                }
+
+                else if (sub == 2)
+                {
+                    displayVehicleExpenses();
+                }
+
+                else if (sub == 3)
+                {
+                    compareVehicleExpenses();
+                }
+
+                else if (sub == 4)
+                {
+                    displayHighestExpenseVehicle();
+                }
             }
         }
-        else if (choice == 6) {
+
+        else if (choice == 6)
+        {
             displayExpenseGraph();
         }
-        else if (choice == 7) {
+
+        else if (choice == 7)
+        {
             saveVehiclesToFile(vehicles, vehicleCount);
             saveFuelRecords(fuelRecords, fuelRecordCount);
             saveMaintenanceRecords();
+
             cout << "-> All Vehicle, Fuel, and Maintenance data saved successfully!\n";
         }
-        else if (choice == 8) {
+
+        else if (choice == 8)
+        {
             saveVehiclesToFile(vehicles, vehicleCount);
             saveFuelRecords(fuelRecords, fuelRecordCount);
             saveMaintenanceRecords();
+
             cout << "-> All data saved. Exiting...\n";
         }
-        else {
+
+        else
+        {
             cout << "-> Invalid option! Choose 1 to 8.\n";
         }
     }

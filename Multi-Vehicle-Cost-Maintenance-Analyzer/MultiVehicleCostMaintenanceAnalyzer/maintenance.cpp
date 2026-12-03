@@ -290,80 +290,7 @@ void displayMaintenanceRecords()
 
 
 
-void calculateNextMaintenance()
-{
-    if (vehicleCount == 0)
-    {
-        cout << "\nNo registered vehicles available!\n";
-        return;
-    }
-
-    cout << "\n--- REGISTERED VEHICLES ---\n";
-
-    for (int i = 0; i < vehicleCount; i++)
-    {
-        cout << i + 1 << ". "
-            << vehicles[i].brand << " "
-            << vehicles[i].model
-            << " (ID: " << vehicles[i].vehicleID << ")\n";
-    }
-
-    int choice;
-
-    cout << "\nSelect vehicle: ";
-    cin >> choice;
-
-    if (choice < 1 || choice > vehicleCount)
-    {
-        cout << "Invalid selection!\n";
-        return;
-    }
-
-    int index = choice - 1;
-    int id = vehicles[index].vehicleID;
-
-    if (maintenanceRecordCount == 0)
-    {
-        cout << "\nNo maintenance records available!\n";
-        return;
-    }
-
-    cout << "\n--- NEXT MAINTENANCE DUE ---\n";
-
-    bool recordFound = false;
-
-    for (int i = maintenanceRecordCount - 1; i >= 0; i--)
-    {
-        if (maintenanceRecords[i].vehicleID == id)
-        {
-            double nextDue =
-                maintenanceRecords[i].odometer +
-                maintenanceRecords[i].interval;
-
-            cout << "\nMaintenance Type: "
-                << maintenanceRecords[i].maintenanceType;
-
-            cout << "\nNext Due At: "
-                << nextDue << " km";
-
-            cout << "\nRemaining Distance: "
-                << nextDue - vehicles[index].currentOdometer
-                << " km\n";
-
-            recordFound = true;
-        }
-    }
-
-    if (!recordFound)
-    {
-        cout << "\nNo maintenance records found for this vehicle!\n";
-    }
-}
-
-
-
-
-void checkMaintenanceStatus()
+void viewNextMaintenanceAndStatus()
 {
     if (vehicleCount == 0)
     {
@@ -402,7 +329,7 @@ void checkMaintenanceStatus()
     }
 
     cout << "\n====================================\n";
-    cout << "       MAINTENANCE STATUS\n";
+    cout << "  NEXT MAINTENANCE & SERVICE STATUS\n";
     cout << "====================================\n";
 
     bool recordFound = false;
@@ -438,8 +365,17 @@ void checkMaintenanceStatus()
         cout << "\nMaintenance: "
             << maintenanceRecords[i].maintenanceType;
 
+        cout << "\nLast Service At: "
+            << maintenanceRecords[i].odometer << " km";
+
+        cout << "\nService Interval: "
+            << maintenanceRecords[i].interval << " km";
+
         cout << "\nNext Due At: "
             << nextDue << " km";
+
+        cout << "\nCurrent Odometer: "
+            << vehicles[index].currentOdometer << " km";
 
         cout << "\nRemaining Distance: "
             << remaining << " km";
