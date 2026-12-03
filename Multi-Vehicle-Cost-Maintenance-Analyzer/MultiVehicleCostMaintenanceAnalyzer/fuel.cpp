@@ -7,7 +7,7 @@
 using namespace std;
 
 bool isValidDate(const string& date) {
-	
+
 	if (date.length() != 10) {
 		return false;
 	}
