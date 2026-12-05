@@ -1,9 +1,18 @@
+
 #include <iostream>
 #include <fstream>
 #include <iomanip>
+#include <cctype>
 #include "vehicle.h"
 
 using namespace std;
+
+string toLowerStr(string s) {
+    for (int i = 0; i < (int)s.length(); i++) {
+        s[i] = tolower(s[i]);
+    }
+    return s;
+}
 
 void addVehicle(Vehicle* vehicles, int& vehicleCount) {
     if (vehicleCount >= MAX_VEHICLES) {
@@ -31,16 +40,37 @@ void addVehicle(Vehicle* vehicles, int& vehicleCount) {
     }
 
     cin.ignore(1000, '\n');
-    cout << "Enter Vehicle Name (e.g. Civic): ";
-    getline(cin, newV.name);
-    cout << "Enter Brand (e.g. Honda): ";
-    getline(cin, newV.brand);
-    cout << "Enter Model Year (e.g. 2022): ";
-    getline(cin, newV.model);
-    cout << "Enter Type (Car/Motorcycle): ";
-    getline(cin, newV.type);
 
-    cout << "Enter Current Odometer (km): ";
+    
+    while (true) {
+        cout << "1. Enter Vehicle Type (Car / Motorcycle): ";
+        getline(cin, newV.type);
+        string lowerType = toLowerStr(newV.type);
+        if (lowerType == "car") {
+            newV.type = "Car";
+            break;
+        }
+        else if (lowerType == "motorcycle") {
+            newV.type = "Motorcycle";
+            break;
+        }
+        else {
+            cout << "[Error] Invalid input! Please enter ONLY 'Car' or 'Motorcycle'.\n";
+        }
+    }
+
+  
+    cout << "2. Enter Brand (e.g. Honda, Toyota, Suzuki): ";
+    getline(cin, newV.brand);
+
+    //  Vehicle Company / Name ka pooche
+    cout << "3. Enter Vehicle Company / Name (e.g. Civic, Corolla, CD-70): ";
+    getline(cin, newV.name);
+
+    cout << "4. Enter Model Year (e.g. 2022): ";
+    getline(cin, newV.model);
+
+    cout << "5. Enter Current Odometer (km): ";
     cin >> newV.currentOdometer;
 
     if (cin.fail() || newV.currentOdometer < 0) {

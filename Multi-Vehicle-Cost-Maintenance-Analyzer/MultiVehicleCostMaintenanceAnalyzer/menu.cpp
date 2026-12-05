@@ -71,24 +71,26 @@ int menu() {
             totalExpenses += maintenanceRecords[i].cost;
         }
 
-        cout << "\n+==========================================================+\n"
-            << "|                     VEHICLE ANALYZER                     |\n"
-            << "|                COST * FUEL * MAINTENANCE                 |\n"
-            << "+==========================================================+\n"
-            << "| REGISTERED VEHICLES: " << left << setw(12) << vehicleCount
-            << "TOTAL EXPENSES: " << setw(12) << fixed << setprecision(2) << totalExpenses << "|\n"
-            << "+==========================================================+\n"
-            << "|                        MAIN MENU                         |\n"
-            << "+----------------------------------------------------------+\n"
-            << "|  01  Vehicle Profiles                                    |\n"
-            << "|  02  Fuel Tracking                                       |\n"
-            << "|  03  Fuel Efficiency Analysis                            |\n"
-            << "|  04  Maintenance Analyzer                                |\n"
-            << "|  05  Expense Analysis                                    |\n"
-            << "|  06  Graphical Reports                                   |\n"
-            << "|  07  Save / Load Data                                    |\n"
-            << "|  08  Exit                                                |\n"
-            << "+==========================================================+\n"
+        cout << "\n+==========================================================================+\n"
+            << "|                             VEHICLE ANALYZER                             |\n"
+            << "|                       COST  *  FUEL  *  MAINTENANCE                      |\n"
+            << "+==========================================================================+\n"
+            << "|  REGISTERED VEHICLES: " << left << setw(15) << vehicleCount
+            << "TOTAL EXPENSES: PKR " << setw(17) << fixed << setprecision(2) << totalExpenses << "|\n"
+            << "+==========================================================================+\n"
+            << "|                                MAIN MENU                                 |\n"
+            << "+--------------------------------------------------------------------------+\n"
+            << "|                                                                          |\n"
+            << "|    [ 01 ]   Vehicle Profiles                                             |\n"
+            << "|    [ 02 ]   Fuel Tracking                                                |\n"
+            << "|    [ 03 ]   Fuel Efficiency Analysis                                     |\n"
+            << "|    [ 04 ]   Maintenance Analyzer                                         |\n"
+            << "|    [ 05 ]   Expense Analysis                                             |\n"
+            << "|    [ 06 ]   Graphical Reports                                            |\n"
+            << "|    [ 07 ]   Save / Load Data                                             |\n"
+            << "|    [ 08 ]   Exit                                                         |\n"
+            << "|                                                                          |\n"
+            << "+==========================================================================+\n"
             << "Select an option (1-8): ";
         cin >> choice;
 
