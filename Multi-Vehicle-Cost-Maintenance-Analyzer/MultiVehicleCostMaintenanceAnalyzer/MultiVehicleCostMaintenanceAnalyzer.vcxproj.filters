@@ -15,8 +15,11 @@
     <ClCompile Include="maintenance.cpp">
       <Filter>Source files</Filter>
     </ClCompile>
-    <ClCompile Include="SFML-test.cpp">
-      <Filter>Source files</Filter>
+    <ClCompile Include="graphics.cpp">
+      <Filter>Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="charts.cpp">
+      <Filter>Graphics</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -25,6 +28,12 @@
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{09b4af11-60ed-4f05-a5a8-a14687cfa473}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Graphics">
+      <UniqueIdentifier>{800107e8-6694-43bd-9a21-dfe8930bd5d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Graphics\Fonts">
+      <UniqueIdentifier>{96aaddbf-0e54-4cb1-a3ca-d6195b61a7ad}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -40,8 +49,16 @@
     <ClInclude Include="structures.h" />
     <ClInclude Include="fuel.h" />
     <ClInclude Include="vehicle.h" />
-    <ClInclude Include="sfml_test.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="graphics.h">
+      <Filter>Graphics</Filter>
     </ClInclude>
+    <ClInclude Include="charts.h">
+      <Filter>Graphics</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="..\..\..\..\..\..\..\..\dejavu-sans-ttf-2.37\ttf\DejaVuSans.ttf">
+      <Filter>Graphics\Fonts</Filter>
+    </Font>
   </ItemGroup>
 </Project>

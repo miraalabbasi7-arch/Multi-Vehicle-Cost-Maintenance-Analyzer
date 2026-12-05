@@ -19,22 +19,27 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="charts.cpp" />
     <ClCompile Include="expense.cpp" />
     <ClCompile Include="fuel.cpp" />
+    <ClCompile Include="graphics.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="maintenance.cpp" />
     <ClCompile Include="menu.cpp" />
-    <ClCompile Include="SFML-test.cpp" />
     <ClCompile Include="vehicle.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="charts.h" />
     <ClInclude Include="expense.h" />
     <ClInclude Include="fuel.h" />
+    <ClInclude Include="graphics.h" />
     <ClInclude Include="maintenance.h" />
     <ClInclude Include="menu.h" />
-    <ClInclude Include="sfml_test.h" />
     <ClInclude Include="structures.h" />
     <ClInclude Include="vehicle.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="..\..\..\..\..\..\..\..\dejavu-sans-ttf-2.37\ttf\DejaVuSans.ttf" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
