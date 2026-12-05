@@ -2,10 +2,11 @@
 
 #include <string>
 using namespace std;
+//mximum storage limits for vehicles an activity records
 
 const int MAX_VEHICLES = 50;
 const int MAX_RECORDS = 200;
-
+//structure to store basic profile details of a registered vehicle
 struct Vehicle
 {
     int vehicleID;
