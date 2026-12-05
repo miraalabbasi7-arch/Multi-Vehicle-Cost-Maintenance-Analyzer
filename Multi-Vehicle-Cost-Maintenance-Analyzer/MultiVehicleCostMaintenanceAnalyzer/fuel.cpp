@@ -3,6 +3,8 @@
 #include <sstream>
 #include <iomanip>
 #include <fstream>
+#include "charts.h"
+#include <cctype>
 
 using namespace std;
 
@@ -751,48 +753,7 @@ void displayEfficiencyComparison(
 
 
 
-void displayEfficiencyGraph(
-	const Vehicle* vehicles,
-	int vehicleCount,
-	const FuelRecord* fuel,
-	int fuelCount)
-{
-	if (vehicleCount == 0)
-	{
-		cout << "No vehicles available!\n";
-		return;
-	}
 
-	EfficiencyResult results[MAX_VEHICLES];
-
-	calculateAllEfficiencies(
-		vehicles, vehicleCount,
-		fuel, fuelCount, results);
-
-	cout << "\n========== FUEL EFFICIENCY GRAPH ==========\n";
-	cout << "Each # represents approximately 1 km/L\n\n";
-
-	for (int i = 0; i < vehicleCount; i++)
-	{
-		cout << vehicles[i].name << " | ";
-
-		if (!results[i].valid)
-		{
-			cout << "Insufficient data\n";
-			continue;
-		}
-
-		int bars = static_cast<int>(results[i].kmPerL);
-
-		for (int j = 0; j < bars; j++)
-		{
-			cout << "#";
-		}
-
-		cout << " " << fixed << setprecision(2)
-			<< results[i].kmPerL << " km/L\n";
-	}
-}
 
 
 int getMonthlyFuelSpending(
@@ -838,8 +799,110 @@ int getMonthlyFuelSpending(
 		}
 		}
 	return monthCount;
+
+}
+
+static bool askYESorNo(const string& prompt) {
+	char answer;
+
+	do {
+		cout << prompt;
+		cin >> answer;
+
+		if (answer != 'y' && answer != 'Y' && answer != 'n' && answer != 'N') {
+			
+				cout << "Invalid input! Please enter 'y' or 'n'.\n";
+			
+
+		}
+
+	}while ( answer != 'y' && answer != 'Y' && answer != 'n' && answer != 'N' );
+	
+	return answer == 'y' || answer == 'Y';
+}
+
+
+static string monthlabel(const string& month ) {
+
+	const string names[12] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+
+	if (month.length() != 7 ||
+		!isdigit(static_cast<unsigned char>(month[5])) ||
+		!isdigit(static_cast<unsigned char>(month[6])))
+	{
+		return month;  
 	}
 
+
+	int m =(month [5]- '0') * 10 + (month [6]- '0');
+
+	if (m < 1 || m > 12) {
+		return month;
+	}
+	return names[m - 1] + " " + month.substr(2, 2);
+}
+
+
+
+
+void displayEfficiencyGraph(
+	const Vehicle* vehicles,
+	int vehicleCount,
+	const FuelRecord* fuel,
+	int fuelCount)
+{
+	if (vehicleCount == 0)
+	{
+		cout << "No vehicles available!\n";
+		return;
+	}
+
+	EfficiencyResult results[MAX_VEHICLES];
+
+	calculateAllEfficiencies(
+		vehicles, vehicleCount,
+		fuel, fuelCount, results);
+
+	cout << "\n========== FUEL EFFICIENCY ==========\n";
+
+	cout << left
+		<< setw(25) << "Vehicle"
+		<< setw(15) << "Efficiency" << "\n";
+
+	cout << "---------------------------------------\n";
+
+	ChartData data;   // labels and values for the bar chart
+
+	for (int i = 0; i < vehicleCount; i++)
+	{
+		cout << left << setw(25) << vehicles[i].name;
+
+		if (results[i].valid)
+		{
+			cout << fixed << setprecision(2)
+				<< results[i].kmPerL << " km/L\n";
+
+			data.labels.push_back(vehicles[i].name);
+			data.values.push_back(results[i].kmPerL);
+		}
+		else
+		{
+			cout << "Insufficient data\n";
+		}
+	}
+
+	if (data.values.empty())
+	{
+		cout << "\nNo vehicle has enough data to draw a chart.\n";
+		return;
+	}
+
+	if (askYESorNo("\nOpen graphical chart? (y/n): "))
+	{
+		drawBarChart("Fuel Efficiency Comparison", data,
+			"Vehicles", "Efficiency (km/L)");
+	}
+}
 
 
 void displayMonthlySpendingGraph(
@@ -867,29 +930,62 @@ void displayMonthlySpendingGraph(
 		return;
 	}
 
+	
+	for (int i = 0; i < monthCount - 1; i++)
+	{
+		for (int j = 0; j < monthCount - i - 1; j++)
+		{
+			if (monthlySpending[j].month > monthlySpending[j + 1].month)
+			{
+				MonthlySpend temp = monthlySpending[j];
+				monthlySpending[j] = monthlySpending[j + 1];
+				monthlySpending[j + 1] = temp;
+			}
+		}
+	}
+
 	cout << "\n========== MONTHLY FUEL SPENDING ==========\n";
-	cout << "Each # represents approximately 100 units of currency.\n\n";
+
+	cout << left
+		<< setw(15) << "Month"
+		<< setw(15) << "Total Spent" << "\n";
+
+	cout << "-------------------------------\n";
+
+	ChartData data;   // labels and values for the line graph
 
 	for (int i = 0; i < monthCount; i++)
 	{
-		cout << monthlySpending[i].month << " | ";
-
-		int bars = static_cast<int>(
-			monthlySpending[i].total / 100);
-
-		for (int j = 0; j < bars; j++)
-		{
-			cout << "#";
-		}
-
-		cout << " " << fixed << setprecision(2)
+		cout << left
+			<< setw(15) << monthlySpending[i].month
+			<< fixed << setprecision(2)
 			<< monthlySpending[i].total << "\n";
+
+		data.labels.push_back(monthlabel(monthlySpending[i].month));
+		data.values.push_back(monthlySpending[i].total);
+	}
+
+	// Build the chart title
+	string title = "Monthly Fuel Spending - ";
+
+	if (vehicleID == ALL_VEHICLES)
+	{
+		title += "All Vehicles";
+	}
+	else
+	{
+		int index = findVehicleIndex(vehicles, vehicleCount, vehicleID);
+
+		if (index != -1)
+			title += vehicles[index].name;
+		else
+			title += "Vehicle " + to_string(vehicleID);
+	}
+
+	if (askYESorNo("\nOpen graphical chart? (y/n): "))
+	{
+		drawLineGraph(title, data, "Month", "Cost (Rs)");
 	}
 }
-
-
-
-
-
 
 
