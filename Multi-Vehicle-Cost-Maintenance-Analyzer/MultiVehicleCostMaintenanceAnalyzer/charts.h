@@ -13,6 +13,8 @@ struct ChartData
     vector<double> values;
 };
 
+
+
 void drawBarChart(
     const string& title,
 	const ChartData& data,
@@ -20,6 +22,14 @@ void drawBarChart(
 	const string& yAxisLabel	
 );
 
+
+
+void drawLineGraph(
+	const string& title,
+	const ChartData& data,
+	const string& xAxisLabel,
+	const string& yAxisLabel
+);
 
 
 #endif

@@ -1,4 +1,4 @@
-
+#include <cmath>
 #include "charts.h"
 #include <SFML/Graphics.hpp>
 #include <iostream>
@@ -215,3 +215,189 @@ void drawBarChart(
         window.display();
     }
 }
+
+
+
+
+void drawLineGraph(
+	const string& title,
+	const ChartData& data,
+	const string& xAxisLabel,
+	const string& yAxisLabel)
+{
+	// 1. Validate chart data
+    if (data.labels.empty() || data.values.empty()) {
+       
+		cerr << " Error: No data to draw.\n";
+        return;
+    }
+
+	if (data.labels.size() != data.values.size()) {
+		cerr << " Error: Labels and values size mismatch.\n";
+		return;
+	}
+
+    for (double v: data.values) {
+        if (v < 0) {
+            cerr << " Error: Values must be positive.\n";
+            return;
+        }
+    }
+
+
+	const unsigned int windowWidth = 1000;
+	const unsigned int windowHeight = 700;
+
+    sf::RenderWindow window(sf::VideoMode({ windowWidth, windowHeight }), title);
+    window.setFramerateLimit(60);
+
+
+    sf::Font font;
+    if (!font.openFromFile("Graphics/fonts/DejaVuSans.ttf")) {
+        cerr << " Error: Could not load font.\n";
+        return;
+    }
+
+
+    const  float chartLeft = 110.f;
+	const float charRight = windowWidth - 60.f;
+	const float charTop = 110.f;
+	const float chartbottom = windowHeight - 130.f;
+	const float chartWidth = charRight - chartLeft;
+	const float chartHeight = chartbottom - charTop;
+
+
+	double maxValue = *max_element(data.values.begin(), data.values.end());
+
+    if(maxValue <=0)
+		maxValue = 1;
+
+
+    auto makeText = [&](const string& str, unsigned int size,
+        sf::Color color, float x, float y)
+        {
+            sf::Text t(font, str, size);
+            t.setFillColor(color);
+            t.setPosition({ x, y });
+            return t;
+        };
+
+
+    auto drawSegment = [&](sf::Vector2f a, sf::Vector2f b,
+        float thickness, sf::Color color)
+        {
+            float dx = b.x - a.x;
+            float dy = b.y - a.y;
+            float length = sqrt(dx * dx + dy * dy);
+
+            sf::RectangleShape line({ length, thickness });
+            line.setOrigin({ 0.f, thickness / 2.f });
+            line.setPosition(a);
+            line.setRotation(sf::radians(atan2(dy, dx)));
+            line.setFillColor(color);
+            window.draw(line);
+        };
+
+	auto FormatNumber = [](double value)
+		{
+			ostringstream oss;
+			oss << fixed << setprecision(1) << value;
+			return oss.str();
+		};
+
+
+    size_t n = data.values.size();
+    vector<sf::Vector2f> points;
+
+    for (size_t i = 0; i < n; i++)
+    {
+        float x = chartLeft + chartWidth * (static_cast<float>(i) + 0.5f) / n;                                                       
+        float y = chartbottom - static_cast<float>(data.values[i] / maxValue) * chartHeight;
+        points.push_back({ x, y });
+    }
+
+    const sf::Color lineColor(55, 126, 184);
+
+   
+    auto formatNumber = [](double value)
+        {
+            ostringstream out;
+            out << fixed << setprecision(1) << value;
+            return out.str();
+        };
+
+
+    while (window.isOpen()) {
+    
+		while (const optional event = window.pollEvent()) {
+			if (event->is<sf::Event::Closed>()) {
+				window.close();
+			}
+		}
+        window.clear(sf::Color(245, 245, 245));
+        
+		window.draw(makeText(title, 28, sf::Color::Black, chartLeft, 25.f));
+
+
+        const int ticks = 5;
+        for (int i = 0; i <= ticks; i++) {
+        
+            float y = chartbottom - (chartHeight * i / ticks);
+            double tickValue = maxValue * i / ticks;
+
+            sf::RectangleShape grid({ chartWidth, 1.f });
+            grid.setPosition({ chartLeft, y });
+            grid.setFillColor(sf::Color(210, 210, 210));
+            window.draw(grid);
+
+            window.draw(makeText(formatNumber(tickValue), 13,
+                sf::Color::Black, chartLeft - 50.f, y - 9.f));
+
+        
+        
+        }
+
+
+        sf::RectangleShape yAxis({ 2.f, chartHeight });
+        yAxis.setPosition({ chartLeft, charTop });
+        yAxis.setFillColor(sf::Color::Black);
+        window.draw(yAxis);
+
+        sf::RectangleShape xAxis({ chartWidth, 2.f });
+        xAxis.setPosition({ chartLeft, chartbottom });
+        xAxis.setFillColor(sf::Color::Black);
+        window.draw(xAxis);
+
+
+
+        for (size_t i = 0; i + 1 < n; i++)
+            drawSegment(points[i], points[i + 1], 3.f, lineColor);
+
+        
+        for (size_t i = 0; i < n; i++)
+        {
+            sf::CircleShape dot(6.f);
+            dot.setOrigin({ 6.f, 6.f });
+            dot.setPosition(points[i]);
+            dot.setFillColor(lineColor);
+            window.draw(dot);
+
+            window.draw(makeText(formatNumber(data.values[i]), 14,
+                sf::Color::Black, points[i].x - 15.f, points[i].y - 30.f));
+
+            window.draw(makeText(data.labels[i], 14,
+                sf::Color::Black, points[i].x - 15.f, chartbottom + 10.f));
+        }
+
+        
+        window.draw(makeText(xAxisLabel, 18, sf::Color::Black,
+            chartLeft + chartWidth / 2.f - 40.f, chartbottom + 60.f));
+        window.draw(makeText(yAxisLabel, 18, sf::Color::Black,
+            20.f, charTop - 35.f));
+
+        window.display();
+    }
+
+    
+    
+    }
