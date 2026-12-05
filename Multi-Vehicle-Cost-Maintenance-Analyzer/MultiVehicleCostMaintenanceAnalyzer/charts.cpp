@@ -401,3 +401,227 @@ void drawLineGraph(
     
     
     }
+
+
+
+	void drawMultiLineGraph(
+		const string& title,
+		const MultiSeriesData& data,
+		const string& xAxisLabel,
+		const string& yAxisLabel)
+	{
+		if (data.labels.empty()  || data.values.empty())
+		{
+			cerr << "Error: No data to draw.\n";
+			return;
+		}
+
+		if (data.seriesNames.size() != data.values.size())
+		{
+			cerr << "Error: Inconsistent data sizes.\n";
+			return;
+		}
+
+		double maxValue = 0.0;
+
+        for (size_t s = 0; s < data.values.size(); s++)
+        {
+			if (data.values[s].size() != data.labels.size())
+			{
+				cerr << "Error: Every line must have one value per label.\n";
+				return;
+			}
+			for (double v : data.values[s])
+			{
+				if (v < 0)
+				{
+					cerr << "Error: Values must be positive.\n";
+					return;
+				}
+				if (v > maxValue)
+					maxValue = v;
+			}
+
+
+        }
+
+
+        if (maxValue <= 0)
+            maxValue = 1;
+
+		const unsigned int windowWidth = 1000;
+		const unsigned int windowHeight = 700;
+
+		sf:: RenderWindow window(sf::VideoMode({ windowWidth, windowHeight }), title);
+		window.setFramerateLimit(60);
+
+		sf::Font font;
+
+        if (!font.openFromFile("Graphics/fonts/DejaVuSans.ttf"))
+        {
+			cerr << "Error: Could not load font.\n";
+            return;
+        }
+
+		const float chartLeft = 110.f;
+		const float chartRight = windowWidth - 200.f;
+		const float chartTop = 100.f;
+		const float chartBottom = windowHeight - 130.f;
+		const float chartWidth = chartRight - chartLeft;
+		const float chartHeight = chartBottom - chartTop;
+
+
+		const int paletteSize = 8;
+        const sf::Color palette[paletteSize] =
+        {
+            sf::Color(55, 126, 184),    // blue
+            sf::Color(228, 26, 28),     // red
+            sf::Color(77, 175, 74),     // green
+            sf::Color(255, 127, 0),     // orange
+            sf::Color(152, 78, 163),    // purple
+            sf::Color(166, 86, 40),     // brown
+            sf::Color(247, 129, 191),   // pink
+            sf::Color(100, 100, 100)    // grey
+        };
+
+
+		auto makeText = [&](const string& str, unsigned int size,
+			sf::Color color, float x, float y)
+			{
+				sf::Text t(font, str, size);
+				t.setFillColor(color);
+				t.setPosition({ x, y });
+				return t;
+			};
+
+		auto drawSegment = [&](sf::Vector2f a, sf::Vector2f b,
+			float thickness, sf::Color color)
+			{
+				float dx = b.x - a.x;
+				float dy = b.y - a.y;
+				float length = sqrt(dx * dx + dy * dy);
+				sf::RectangleShape line({ length, thickness });
+				line.setOrigin({ 0.f, thickness / 2.f });
+				line.setPosition(a);
+				line.setRotation(sf::radians(atan2(dy, dx)));
+				line.setFillColor(color);
+				window.draw(line);
+			};
+
+		auto formatNumber = [](double value)
+			{
+				ostringstream out;
+				out << fixed << setprecision(0) << value;
+				return out.str();
+			};
+
+		size_t numLabels = data.labels.size();
+		size_t numSeries = data.values.size();
+
+		vector<vector<sf::Vector2f>> points(numSeries);
+
+
+		for (size_t s = 0; s < numSeries; s++)
+		{
+			for (size_t i = 0; i < numLabels; i++)
+			{
+				float x = chartLeft + chartWidth * (static_cast<float>(i) + 0.5f) / numLabels;
+				float y = chartBottom - static_cast<float>(data.values[s][i] / maxValue) * chartHeight;
+				points[s].push_back({ x, y });
+			}
+		}
+
+
+        while (window.isOpen())
+        {
+            while (const optional event = window.pollEvent())
+            {
+                if (event->is<sf::Event::Closed>())
+                {
+                    window.close();
+                }
+            }
+            window.clear(sf::Color(245, 245, 245));
+            window.draw(makeText(title, 28, sf::Color::Black, chartLeft, 25.f));
+            const int ticks = 5;
+            for (int i = 0; i <= ticks; i++)
+            {
+                float y = chartBottom - (chartHeight * i / ticks);
+                double tickValue = maxValue * i / ticks;
+                sf::RectangleShape grid({ chartWidth, 1.f });
+                grid.setPosition({ chartLeft, y });
+                grid.setFillColor(sf::Color(210, 210, 210));
+                window.draw(grid);
+                window.draw(makeText(formatNumber(tickValue), 13,
+                    sf::Color::Black, chartLeft - 62.f, y - 9.f));
+            }
+
+
+            sf::RectangleShape yAxis({ 2.f, chartHeight });
+            yAxis.setPosition({ chartLeft, chartTop });
+            yAxis.setFillColor(sf::Color::Black);
+            window.draw(yAxis);
+
+            sf::RectangleShape xAxis({ chartWidth, 2.f });
+            xAxis.setPosition({ chartLeft, chartBottom });
+            xAxis.setFillColor(sf::Color::Black);
+            window.draw(xAxis);
+
+
+
+            for (size_t m = 0; m < numLabels; m++)
+            {
+                window.draw(makeText(data.labels[m], 14, sf::Color::Black,
+                    points[0][m].x - 15.f, chartBottom + 10.f));
+
+            }
+
+            for (size_t s = 0; s < numSeries; s++)
+            {
+                sf::Color color = palette[s % paletteSize];
+
+                for (size_t m = 0; m + 1 < numLabels; m++)
+                    drawSegment(points[s][m], points[s][m + 1], 3.f, color);
+
+                for (size_t m = 0; m < numLabels; m++)
+                {
+                    sf::CircleShape dot(6.f);
+                    dot.setOrigin({ 6.f, 6.f });
+                    dot.setPosition(points[s][m]);
+                    dot.setFillColor(color);
+                    window.draw(dot);
+                }
+            }
+
+            for (size_t s = 0; s < numSeries; s++)
+            {
+                float legendX = chartRight + 25.f;
+                float legendY = chartTop + 30.f * static_cast<float>(s);
+
+                sf::RectangleShape box({ 14.f, 14.f });
+                box.setPosition({ legendX, legendY });
+                box.setFillColor(palette[s % paletteSize]);
+                window.draw(box);
+
+                string name = data.seriesNames[s];
+                if (name.length() > 14)
+                    name = name.substr(0, 14);
+
+                window.draw(makeText(name, 15, sf::Color::Black,
+                    legendX + 22.f, legendY - 3.f));
+            }
+
+
+            window.draw(makeText(xAxisLabel, 18, sf::Color::Black,
+                chartLeft + chartWidth / 2.f - 40.f, chartBottom + 60.f));
+            window.draw(makeText(yAxisLabel, 18, sf::Color::Black,
+                20.f, chartTop - 35.f));
+
+
+
+            window.display();
+
+
+        }
+
+	}
