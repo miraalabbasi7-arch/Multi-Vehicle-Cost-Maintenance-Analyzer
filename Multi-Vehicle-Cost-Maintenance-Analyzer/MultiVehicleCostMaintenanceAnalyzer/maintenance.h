@@ -5,3 +5,4 @@ void addMaintenanceRecord();
 void displayMaintenanceRecords();
 void viewNextMaintenanceAndStatus();
 void displayMaintenanceSummary();
+void displayMaintenanceGraph();

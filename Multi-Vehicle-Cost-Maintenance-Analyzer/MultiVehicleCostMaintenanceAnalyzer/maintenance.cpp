@@ -1,5 +1,6 @@
 #include <iostream>
 #include "maintenance.h"
+#include "charts.h"
 
 using namespace std;
 
@@ -496,4 +497,57 @@ void displayMaintenanceSummary()
         << overdue << "\n";
 
     cout << "====================================\n";
+}
+
+
+void displayMaintenanceGraph()
+{
+    if (vehicleCount == 0)
+    {
+        cout << "\nNo registered vehicles available!\n";
+        return;
+    }
+
+    if (maintenanceRecordCount == 0)
+    {
+        cout << "\nNo maintenance records available!\n";
+        return;
+    }
+
+    ChartData data;
+    bool hasKnownCost = false;
+
+    for (int i = 0; i < vehicleCount; i++)
+    {
+        double totalCost = 0.0;
+
+        for (int j = 0; j < maintenanceRecordCount; j++)
+        {
+            if (maintenanceRecords[j].vehicleID == vehicles[i].vehicleID &&
+                maintenanceRecords[j].cost > 0)
+            {
+                totalCost += maintenanceRecords[j].cost;
+                hasKnownCost = true;
+            }
+        }
+
+        data.labels.push_back(
+            vehicles[i].brand + " " + vehicles[i].model
+        );
+
+        data.values.push_back(totalCost);
+    }
+
+    if (!hasKnownCost)
+    {
+        cout << "\nNo known maintenance costs available for graphing!\n";
+        return;
+    }
+
+    drawBarChart(
+        "Maintenance Expenses Per Vehicle",
+        data,
+        "Vehicles",
+        "Maintenance Cost (PKR)"
+    );
 }

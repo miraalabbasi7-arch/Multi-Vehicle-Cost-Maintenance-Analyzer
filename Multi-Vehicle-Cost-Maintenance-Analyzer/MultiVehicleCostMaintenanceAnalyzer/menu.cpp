@@ -171,15 +171,16 @@ int menu()
         {
             int sub = 0;
 
-            while (sub != 5)
+            while (sub != 6)
             {
                 cout << "\n--- MAINTENANCE ANALYZER ---\n"
                     << "1. Add Record\n"
                     << "2. Display Records\n"
                     << "3. Next Maintenance & Service Status\n"
                     << "4. Summary\n"
-                    << "5. Back\n"
-                    << "Select (1-5): ";
+                    << "5. Maintenance Expense Graph\n"
+                    << "6. Back\n"
+                    << "Select (1-6): ";
 
                 cin >> sub;
 
@@ -210,9 +211,14 @@ int menu()
                     displayMaintenanceSummary();
                 }
 
-                else if (sub != 5)
+                else if (sub == 5)
                 {
-                    cout << "Invalid option! Choose 1 to 5.\n";
+                    displayMaintenanceGraph();
+                }
+
+                else if (sub != 6)
+                {
+                    cout << "Invalid option! Choose 1 to 6.\n";
                 }
             }
         }

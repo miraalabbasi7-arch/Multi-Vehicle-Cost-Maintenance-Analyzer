@@ -1,5 +1,6 @@
 #include <iostream>
 #include "expense.h"
+#include "charts.h"
 
 using namespace std;
 
@@ -329,114 +330,44 @@ void displayExpenseGraph()
 {
     if (vehicleCount == 0)
     {
-        cout << "\nNo registered vehicles available!\n";
+        cout << "\nNo vehicles available to display a graph.\n";
         return;
     }
 
-    double highestExpense = 0;
+    ChartData data;
 
-    // Find the highest recorded expense
     for (int i = 0; i < vehicleCount; i++)
     {
-        double fuelExpense = 0;
-        double maintenanceExpense = 0;
+        double totalExpense = 0.0;
 
-        int id = vehicles[i].vehicleID;
-
+        // Calculate fuel expenses
         for (int j = 0; j < fuelRecordCount; j++)
         {
-            if (fuelRecords[j].vehicleID == id)
+            if (fuelRecords[j].vehicleID == vehicles[i].vehicleID)
             {
-                fuelExpense +=
-                    fuelRecords[j].litres *
-                    fuelRecords[j].pricePerLitre;
+                totalExpense +=
+                    fuelRecords[j].litres * fuelRecords[j].pricePerLitre;
             }
         }
 
+        // Calculate known maintenance expenses
         for (int j = 0; j < maintenanceRecordCount; j++)
         {
-            if (maintenanceRecords[j].vehicleID == id &&
+            if (maintenanceRecords[j].vehicleID == vehicles[i].vehicleID &&
                 maintenanceRecords[j].cost > 0)
             {
-                maintenanceExpense +=
-                    maintenanceRecords[j].cost;
+                totalExpense += maintenanceRecords[j].cost;
             }
         }
 
-        double totalExpense =
-            fuelExpense + maintenanceExpense;
-
-        if (totalExpense > highestExpense)
-        {
-            highestExpense = totalExpense;
-        }
+        data.labels.push_back(vehicles[i].name);
+        data.values.push_back(totalExpense);
     }
 
-    cout << "\n";
-    cout << "============================================\n";
-    cout << "       RECORDED VEHICLE EXPENSE GRAPH\n";
-    cout << "============================================\n";
-
-    // Display expense bars
-    for (int i = 0; i < vehicleCount; i++)
-    {
-        double fuelExpense = 0;
-        double maintenanceExpense = 0;
-        int unknownMaintenanceCount = 0;
-
-        int id = vehicles[i].vehicleID;
-
-        for (int j = 0; j < fuelRecordCount; j++)
-        {
-            if (fuelRecords[j].vehicleID == id)
-            {
-                fuelExpense +=
-                    fuelRecords[j].litres *
-                    fuelRecords[j].pricePerLitre;
-            }
-        }
-
-        for (int j = 0; j < maintenanceRecordCount; j++)
-        {
-            if (maintenanceRecords[j].vehicleID == id)
-            {
-                if (maintenanceRecords[j].cost == 0)
-                {
-                    unknownMaintenanceCount++;
-                }
-                else
-                {
-                    maintenanceExpense +=
-                        maintenanceRecords[j].cost;
-                }
-            }
-        }
-
-        double totalExpense =
-            fuelExpense + maintenanceExpense;
-
-        int barLength = 0;
-
-        if (highestExpense > 0)
-        {
-            barLength = (totalExpense / highestExpense) * 40;
-        }
-
-        cout << "\n" << vehicles[i].brand << " "
-            << vehicles[i].model << " | ";
-
-        for (int j = 0; j < barLength; j++)
-        {
-            cout << "#";
-        }
-
-        cout << " Rs. " << totalExpense
-            << " (Unknown costs: "
-            << unknownMaintenanceCount << ")\n";
-    }
-
-    cout << "\n--------------------------------------------\n";
-    cout << "Note: Graph shows recorded expenses only.\n";
-    cout << "Unknown maintenance costs are not included.\n";
-    cout << "============================================\n";
+    drawBarChart(
+        "Total Expenses Per Vehicle",
+        data,
+        "Vehicles",
+        "Expenses (PKR)"
+    );
 }
