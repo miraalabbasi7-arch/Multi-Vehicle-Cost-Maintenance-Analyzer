@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include <string>
@@ -11,6 +12,7 @@ struct Vehicle
     int vehicleID;
     string name;
     string brand;
+    string company;
     string model;
     string type;
     double currentOdometer;
@@ -45,4 +47,3 @@ extern MaintenanceRecord maintenanceRecords[MAX_RECORDS];
 extern int vehicleCount;
 extern int fuelRecordCount;
 extern int maintenanceRecordCount;
-
