@@ -4,6 +4,32 @@
 
 using namespace std;
 
+// Convert DD/MM/YYYY into a number that can be compared chronologically.
+int maintenanceDateKey(const string& date)
+{
+    if (date.length() != 10 || date[2] != '/' || date[5] != '/')
+        return 0;
+
+    for (int i = 0; i < 10; i++)
+    {
+        if (i != 2 && i != 5 &&
+            (date[i] < '0' || date[i] > '9'))
+        {
+            return 0;
+        }
+    }
+
+    int day = (date[0] - '0') * 10 + (date[1] - '0');
+    int month = (date[3] - '0') * 10 + (date[4] - '0');
+    int year = (date[6] - '0') * 1000 +
+        (date[7] - '0') * 100 +
+        (date[8] - '0') * 10 +
+        (date[9] - '0');
+
+    return year * 10000 + month * 100 + day;
+}
+
+
 void addMaintenanceRecord()
 {
     if (maintenanceRecordCount >= MAX_RECORDS)
@@ -173,23 +199,30 @@ void addMaintenanceRecord()
     } while (!validDate);
 
 
-    // Enter odometer reading at the time of service
-    cout << "\nEnter odometer reading at service (km): ";
-    cin >> record.odometer;
+    // Enter the vehicle's actual current odometer reading
+    double currentReading;
 
-    if (record.odometer < 0)
+    cout << "\nEnter current vehicle odometer (km): ";
+    cin >> currentReading;
+
+    if (currentReading < vehicles[index].currentOdometer)
     {
-        cout << "Invalid odometer reading!\n";
+        cout << "\nInvalid reading!\n";
+        cout << "Current odometer cannot be less than the "
+            << "previously recorded reading ("
+            << vehicles[index].currentOdometer << " km).\n";
         return;
     }
 
-    // Check against current vehicle odometer
-    if (record.odometer > vehicles[index].currentOdometer)
+    // Enter odometer reading at the time of this service
+    cout << "\nEnter odometer reading at service (km): ";
+    cin >> record.odometer;
+
+    if (record.odometer < 0 || record.odometer > currentReading)
     {
-        cout << "\nInvalid reading!\n";
-        cout << "Service odometer cannot be greater than "
-            << "current vehicle odometer ("
-            << vehicles[index].currentOdometer << " km).\n";
+        cout << "\nInvalid service odometer reading!\n";
+        cout << "Service odometer must be between 0 and "
+            << currentReading << " km.\n";
         return;
     }
 
@@ -210,6 +243,9 @@ void addMaintenanceRecord()
         cout << "Invalid cost!\n";
         return;
     }
+
+    // Save the separately entered actual current odometer reading
+    vehicles[index].currentOdometer = currentReading;
 
     maintenanceRecordCount++;
 
@@ -340,20 +376,38 @@ void viewNextMaintenanceAndStatus()
         if (maintenanceRecords[i].vehicleID != id)
             continue;
 
-        bool alreadyDisplayed = false;
+        // Find the newest service record by odometer reading,
+        // not by entry order (older forgotten records may be added later).
+        bool hasNewerRecord = false;
 
-        for (int j = i + 1; j < maintenanceRecordCount; j++)
+        for (int j = 0; j < maintenanceRecordCount; j++)
         {
-            if (maintenanceRecords[j].vehicleID == id &&
-                maintenanceRecords[j].maintenanceType ==
+            if (j == i ||
+                maintenanceRecords[j].vehicleID != id ||
+                maintenanceRecords[j].maintenanceType !=
                 maintenanceRecords[i].maintenanceType)
             {
-                alreadyDisplayed = true;
+                continue;
+            }
+
+            if (maintenanceRecords[j].odometer >
+                maintenanceRecords[i].odometer ||
+                (maintenanceRecords[j].odometer ==
+                    maintenanceRecords[i].odometer &&
+                    maintenanceDateKey(maintenanceRecords[j].date) >
+                    maintenanceDateKey(maintenanceRecords[i].date)) ||
+                (maintenanceRecords[j].odometer ==
+                    maintenanceRecords[i].odometer &&
+                    maintenanceDateKey(maintenanceRecords[j].date) ==
+                    maintenanceDateKey(maintenanceRecords[i].date) &&
+                    j > i))
+            {
+                hasNewerRecord = true;
                 break;
             }
         }
 
-        if (alreadyDisplayed)
+        if (hasNewerRecord)
             continue;
 
         double nextDue =
@@ -443,20 +497,38 @@ void displayMaintenanceSummary()
         if (maintenanceRecords[i].vehicleID != id)
             continue;
 
-        bool alreadyCounted = false;
+        // Find the newest service record by odometer reading,
+        // not by entry order (older forgotten records may be added later).
+        bool hasNewerRecord = false;
 
-        for (int j = i + 1; j < maintenanceRecordCount; j++)
+        for (int j = 0; j < maintenanceRecordCount; j++)
         {
-            if (maintenanceRecords[j].vehicleID == id &&
-                maintenanceRecords[j].maintenanceType ==
+            if (j == i ||
+                maintenanceRecords[j].vehicleID != id ||
+                maintenanceRecords[j].maintenanceType !=
                 maintenanceRecords[i].maintenanceType)
             {
-                alreadyCounted = true;
+                continue;
+            }
+
+            if (maintenanceRecords[j].odometer >
+                maintenanceRecords[i].odometer ||
+                (maintenanceRecords[j].odometer ==
+                    maintenanceRecords[i].odometer &&
+                    maintenanceDateKey(maintenanceRecords[j].date) >
+                    maintenanceDateKey(maintenanceRecords[i].date)) ||
+                (maintenanceRecords[j].odometer ==
+                    maintenanceRecords[i].odometer &&
+                    maintenanceDateKey(maintenanceRecords[j].date) ==
+                    maintenanceDateKey(maintenanceRecords[i].date) &&
+                    j > i))
+            {
+                hasNewerRecord = true;
                 break;
             }
         }
 
-        if (alreadyCounted)
+        if (hasNewerRecord)
             continue;
 
         double nextDue =
@@ -499,55 +571,38 @@ void displayMaintenanceSummary()
     cout << "====================================\n";
 }
 
-
 void displayMaintenanceGraph()
 {
     if (vehicleCount == 0)
     {
-        cout << "\nNo registered vehicles available!\n";
-        return;
-    }
-
-    if (maintenanceRecordCount == 0)
-    {
-        cout << "\nNo maintenance records available!\n";
+        cout << "\nNo vehicles available to display a graph.\n";
         return;
     }
 
     ChartData data;
-    bool hasKnownCost = false;
 
     for (int i = 0; i < vehicleCount; i++)
     {
-        double totalCost = 0.0;
+        double totalMaintenanceCost = 0.0;
 
+        // Calculate maintenance expenses for each vehicle
         for (int j = 0; j < maintenanceRecordCount; j++)
         {
             if (maintenanceRecords[j].vehicleID == vehicles[i].vehicleID &&
                 maintenanceRecords[j].cost > 0)
             {
-                totalCost += maintenanceRecords[j].cost;
-                hasKnownCost = true;
+                totalMaintenanceCost += maintenanceRecords[j].cost;
             }
         }
 
-        data.labels.push_back(
-            vehicles[i].brand + " " + vehicles[i].model
-        );
-
-        data.values.push_back(totalCost);
-    }
-
-    if (!hasKnownCost)
-    {
-        cout << "\nNo known maintenance costs available for graphing!\n";
-        return;
+        data.labels.push_back(vehicles[i].name);
+        data.values.push_back(totalMaintenanceCost);
     }
 
     drawBarChart(
         "Maintenance Expenses Per Vehicle",
         data,
         "Vehicles",
-        "Maintenance Cost (PKR)"
+        "Maintenance Expenses (PKR)"
     );
 }

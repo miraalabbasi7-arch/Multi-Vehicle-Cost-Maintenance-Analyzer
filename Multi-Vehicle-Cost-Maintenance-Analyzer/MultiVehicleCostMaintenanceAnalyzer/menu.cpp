@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <iomanip>
 #include <fstream>
@@ -227,15 +226,14 @@ int menu()
         {
             int sub = 0;
 
-            while (sub != 5)
+            while (sub != 4)
             {
                 cout << "\n--- EXPENSE ANALYSIS ---\n"
                     << "1. Expense Summary\n"
                     << "2. Vehicle Expenses\n"
                     << "3. Compare Vehicles\n"
-                    << "4. Highest Expense Vehicle\n"
-                    << "5. Back\n"
-                    << "Select (1-5): ";
+                    << "4. Back\n"
+                    << "Select (1-4): ";
 
                 cin >> sub;
 
@@ -243,6 +241,7 @@ int menu()
                 {
                     cin.clear();
                     cin.ignore(1000, '\n');
+                    cout << "Invalid input!\n";
                     continue;
                 }
 
@@ -250,20 +249,17 @@ int menu()
                 {
                     displayExpenseSummary();
                 }
-
                 else if (sub == 2)
                 {
                     displayVehicleExpenses();
                 }
-
                 else if (sub == 3)
                 {
                     compareVehicleExpenses();
                 }
-
-                else if (sub == 4)
+                else if (sub != 4)
                 {
-                    displayHighestExpenseVehicle();
+                    cout << "Invalid option! Choose 1 to 4.\n";
                 }
             }
         }
