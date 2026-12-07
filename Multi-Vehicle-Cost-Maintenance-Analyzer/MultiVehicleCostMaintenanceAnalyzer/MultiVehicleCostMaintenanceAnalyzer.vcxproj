@@ -19,20 +19,27 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="charts.cpp" />
     <ClCompile Include="expense.cpp" />
     <ClCompile Include="fuel.cpp" />
+    <ClCompile Include="graphics.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="maintenance.cpp" />
     <ClCompile Include="menu.cpp" />
     <ClCompile Include="vehicle.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="charts.h" />
     <ClInclude Include="expense.h" />
     <ClInclude Include="fuel.h" />
+    <ClInclude Include="graphics.h" />
     <ClInclude Include="maintenance.h" />
     <ClInclude Include="menu.h" />
     <ClInclude Include="structures.h" />
     <ClInclude Include="vehicle.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="..\..\..\..\..\..\..\..\dejavu-sans-ttf-2.37\ttf\DejaVuSans.ttf" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -127,14 +134,25 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)ThirdParty\SFML\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\SFML\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>sfml-graphics-d.lib
+;sfml-window-d.lib
+;sfml-system-d.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
+    <PostBuildEvent>
+      <Command>xcopy /Y /I /Q "$(ProjectDir)Graphics\fonts\DejaVuSans.ttf" "$(OutDir)Graphics\fonts\"
+xcopy /Y /I /Q "$(ProjectDir)ThirdParty\SFML\bin\sfml-graphics-d-3.dll" "$(OutDir)"
+xcopy /Y /I /Q "$(ProjectDir)ThirdParty\SFML\bin\sfml-window-d-3.dll" "$(OutDir)"
+xcopy /Y /I /Q "$(ProjectDir)ThirdParty\SFML\bin\sfml-system-d-3.dll" "$(OutDir)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -145,14 +163,25 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)ThirdParty\SFML\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\SFML\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>sfml-graphics.lib;
+sfml-window.lib;
+sfml-system.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
+    <PostBuildEvent>
+      <Command>xcopy /Y /I /Q "$(ProjectDir)Graphics\fonts\DejaVuSans.ttf" "$(OutDir)Graphics\fonts\"
+xcopy /Y /I /Q "$(ProjectDir)ThirdParty\SFML\bin\sfml-graphics-3.dll" "$(OutDir)"
+xcopy /Y /I /Q "$(ProjectDir)ThirdParty\SFML\bin\sfml-window-3.dll" "$(OutDir)"
+xcopy /Y /I /Q "$(ProjectDir)ThirdParty\SFML\bin\sfml-system-3.dll" "$(OutDir)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

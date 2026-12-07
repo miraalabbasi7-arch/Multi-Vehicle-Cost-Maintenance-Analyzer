@@ -3,6 +3,6 @@
 
 void addMaintenanceRecord();
 void displayMaintenanceRecords();
-void calculateNextMaintenance();
-void checkMaintenanceStatus();
+void viewNextMaintenanceAndStatus();
 void displayMaintenanceSummary();
+void displayMaintenanceGraph();
