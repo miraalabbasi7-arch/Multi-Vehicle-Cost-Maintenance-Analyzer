@@ -202,13 +202,13 @@ void displayFuelHistory(
 		return;
 	}
 
+	const string line(84, '-');   // 84 dashes = total width of all columns
+
 	cout << "\nFuel History for "
 		<< vehicles[index].name << "\n";
 
-
-
 	cout << "\n";
-	cout << "---------------------------------------------------------------\n";
+	cout << line << "\n";
 
 	cout << fixed << setprecision(2);
 
@@ -217,10 +217,10 @@ void displayFuelHistory(
 		<< setw(12) << "Litres"
 		<< setw(15) << "Price/Litre"
 		<< setw(15) << "Total Cost"
-		<< setw(12) << "Odometer" 
+		<< setw(12) << "Odometer"
 		<< setw(15) << "Refill Type" << "\n";
 
-	cout << "---------------------------------------------------------------\n";
+	cout << line << "\n";
 
 	for (int i = 0; i < fuelCount; i++)
 	{
@@ -232,28 +232,21 @@ void displayFuelHistory(
 				<< setw(15) << fuel[i].pricePerLitre
 				<< setw(15) << calculateFuelCost(fuel[i])
 				<< setw(12) << fuel[i].odometer
-				<< setw(15) << (fuel[i].fullTank ? "full Tank" : "Partial")
+				<< setw(15) << (fuel[i].fullTank ? "Full Tank" : "Partial")
 				<< "\n";
 		}
 	}
 
-
 	double totalLitres = totalFuelLitres(fuel, fuelCount, vehicleID);
-
 	double totalCost = totalFuelCost(fuel, fuelCount, vehicleID);
 
-	cout << "---------------------------------------------------------------\n";
+	cout << line << "\n";
 
 	cout << "Total Litres Purchased: " << totalLitres << " L\n";
-
 	cout << "Total Fuel Spending: " << totalCost << "\n";
 
-	cout << "---------------------------------------------------------------\n";
-
-
-
+	cout << line << "\n";
 }
-
 
 void fuelTrackingMenu(
 	Vehicle* vehicles,
