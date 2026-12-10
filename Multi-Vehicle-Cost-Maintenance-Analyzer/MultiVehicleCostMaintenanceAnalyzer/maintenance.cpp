@@ -4,7 +4,7 @@
 
 using namespace std;
 
-// Convert DD/MM/YYYY into a number that can be compared chronologically.
+// Convert DD/MM/YYYY into a number that can be compared chronologically..
 int maintenanceDateKey(const string& date)
 {
     if (date.length() != 10 || date[2] != '/' || date[5] != '/')
