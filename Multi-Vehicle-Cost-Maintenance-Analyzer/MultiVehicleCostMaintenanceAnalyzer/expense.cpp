@@ -78,7 +78,7 @@ void displayVehicleExpenses()
     for (int i = 0; i < vehicleCount; i++)
     {
         cout << i + 1 << ". "
-            << vehicles[i].brand << " "
+            
             << vehicles[i].model
             << " (ID: " << vehicles[i].vehicleID << ")\n";
     }
@@ -137,7 +137,7 @@ void displayVehicleExpenses()
     cout << "============================================\n";
 
     cout << "Vehicle: "
-        << vehicles[index].brand << " "
+        
         << vehicles[index].model << "\n";
 
     cout << "Vehicle ID: " << id << "\n";
@@ -216,7 +216,7 @@ void compareVehicleExpenses()
             fuelExpense + maintenanceExpense;
 
         cout << "\nVehicle: "
-            << vehicles[i].brand << " "
+           
             << vehicles[i].model << "\n";
 
         cout << "Vehicle ID: " << id << "\n";
@@ -307,7 +307,7 @@ void displayHighestExpenseVehicle()
     cout << "============================================\n";
 
     cout << "Vehicle: "
-        << vehicles[highestIndex].brand << " "
+        
         << vehicles[highestIndex].model << "\n";
 
     cout << "Vehicle ID: "

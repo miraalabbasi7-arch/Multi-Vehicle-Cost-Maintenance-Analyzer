@@ -49,7 +49,7 @@ void addMaintenanceRecord()
     for (int i = 0; i < vehicleCount; i++)
     {
         cout << i + 1 << ". "
-            << vehicles[i].brand << " "
+          
             << vehicles[i].model
             << " (ID: " << vehicles[i].vehicleID << ")\n";
     }
@@ -281,7 +281,7 @@ void displayMaintenanceRecords()
                 maintenanceRecords[i].vehicleID)
             {
                 cout << "Vehicle: "
-                    << vehicles[j].brand << " "
+               
                     << vehicles[j].model << "\n";
 
                 cout << "Vehicle ID: "
@@ -340,7 +340,7 @@ void viewNextMaintenanceAndStatus()
     for (int i = 0; i < vehicleCount; i++)
     {
         cout << i + 1 << ". "
-            << vehicles[i].brand << " "
+            
             << vehicles[i].model
             << " (ID: " << vehicles[i].vehicleID << ")\n";
     }
@@ -468,7 +468,7 @@ void displayMaintenanceSummary()
     for (int i = 0; i < vehicleCount; i++)
     {
         cout << i + 1 << ". "
-            << vehicles[i].brand << " "
+            
             << vehicles[i].model
             << " (ID: " << vehicles[i].vehicleID << ")\n";
     }
@@ -553,7 +553,7 @@ void displayMaintenanceSummary()
     cout << "====================================\n";
 
     cout << "Vehicle: "
-        << vehicles[index].brand << " "
+       
         << vehicles[index].model << "\n";
 
     cout << "Total Maintenance Types: "

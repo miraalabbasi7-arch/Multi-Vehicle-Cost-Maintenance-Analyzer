@@ -43,15 +43,11 @@ void addVehicle(Vehicle* vehicles, int& vehicleCount)
         }
     }
 
-    // 2. Brand
-    cout << "Enter Brand: ";
-    getline(cin, newV.brand);
-
-    // 3. Vehicle Company
+    //. Vehicle Company
     cout << "Enter Vehicle Company: ";
     getline(cin, newV.company);
 
-    // 4. Vehicle ID
+    // Vehicle ID
     cout << "Enter Vehicle ID (positive number): ";
     cin >> newV.vehicleID;
 
@@ -73,15 +69,15 @@ void addVehicle(Vehicle* vehicles, int& vehicleCount)
         }
     }
 
-    // 5. Vehicle Name
+    //  Vehicle Name
     cout << "Enter Vehicle Name (e.g. Civic): ";
     getline(cin >> ws, newV.name);
 
-    // 6. Model Year
+    //  Model Year
     cout << "Enter Model Year (e.g. 2022): ";
     getline(cin, newV.model);
 
-    // 7. Current Odometer
+    //  Current Odometer
     cout << "Enter Current Odometer (km): ";
     cin >> newV.currentOdometer;
 
@@ -115,7 +111,6 @@ void viewAllVehicles(const Vehicle* vehicles, int vehicleCount)
     cout << left
         << setw(7) << "ID"
         << setw(14) << "Name"
-        << setw(13) << "Brand"
         << setw(20) << "Company"
         << setw(10) << "Model"
         << setw(14) << "Type"
@@ -128,7 +123,7 @@ void viewAllVehicles(const Vehicle* vehicles, int vehicleCount)
         cout << left
             << setw(7) << vehicles[i].vehicleID
             << setw(14) << vehicles[i].name
-            << setw(13) << vehicles[i].brand
+           
             << setw(20) << vehicles[i].company
             << setw(10) << vehicles[i].model
             << setw(14) << vehicles[i].type
@@ -168,7 +163,6 @@ void searchVehicleByID(const Vehicle* vehicles, int vehicleCount)
 
             cout << "ID: " << vehicles[i].vehicleID << "\n";
             cout << "Type: " << vehicles[i].type << "\n";
-            cout << "Brand: " << vehicles[i].brand << "\n";
             cout << "Company: " << vehicles[i].company << "\n";
             cout << "Name: " << vehicles[i].name << "\n";
             cout << "Model: " << vehicles[i].model << "\n";
@@ -201,7 +195,6 @@ void saveVehiclesToFile(const Vehicle* vehicles, int vehicleCount)
     {
         outFile << vehicles[i].vehicleID << "\n"
             << vehicles[i].name << "\n"
-            << vehicles[i].brand << "\n"
             << vehicles[i].company << "\n"
             << vehicles[i].model << "\n"
             << vehicles[i].type << "\n"
@@ -255,8 +248,7 @@ void loadVehiclesFromFile(Vehicle* vehicles, int& vehicleCount)
         inFile.ignore(1000, '\n');
 
         getline(inFile, vehicles[i].name);
-        getline(inFile, vehicles[i].brand);
-
+       
         if (newFormat)
         {
             getline(inFile, vehicles[i].company);
